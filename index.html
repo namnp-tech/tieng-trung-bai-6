@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiếng Trung Bài 6 – 他长什么样？</title>
+<style>
+  :root{
+    --bg:#fff7ec; --card:#ffffff; --ink:#2b2340; --muted:#6f6787;
+    --pri:#e8505b; --pri2:#f9a03f; --ok:#2e9d5b; --bad:#d64545; --line:#eadfce;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+  header{text-align:center;margin-bottom:20px}
+  header h1{font-size:2rem;margin:.2em 0;color:var(--pri)}
+  header p{color:var(--muted);margin:0}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 0 var(--line)}
+  .hidden{display:none!important}
+  label{font-weight:600;display:block;margin:12px 0 6px}
+  input[type=text]{width:100%;padding:12px 14px;font-size:1rem;border:2px solid var(--line);border-radius:12px}
+  input[type=text]:focus{outline:none;border-color:var(--pri2)}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 4px 0 #b83a44}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b83a44}
+  .btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:20px}
+  .progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+  .progress div{height:100%;background:linear-gradient(90deg,var(--pri2),var(--pri));width:0;transition:width .3s}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.92rem}
+  .tag{display:inline-block;background:#fff0d9;color:#a5600d;border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-bottom:8px}
+  .q{font-size:1.2rem;font-weight:700;margin:4px 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--pri2)}
+  .opt b{display:inline-flex;width:28px;height:28px;flex:none;align-items:center;justify-content:center;border-radius:50%;background:var(--bg)}
+  .opt.correct{border-color:var(--ok);background:#eaf8ef}
+  .opt.correct b{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:#fdeeee}
+  .opt.wrong b{background:var(--bad);color:#fff}
+  .explain{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f4f1ff;border-left:5px solid #7a5cff}
+  .explain strong{display:block;margin-bottom:4px}
+  .explain span,.rv .ee{white-space:pre-line}
+  .q{font-size:1.25rem}
+  .score{text-align:center}
+  .score .big{font-size:3rem;font-weight:800;color:var(--pri)}
+  /* Certificate */
+  .cert{position:relative;background:#fffdf6;border:10px double #c9a227;border-radius:10px;padding:36px 28px;text-align:center;margin-top:20px}
+  .cert.encourage{border-color:#5b8def;background:#f7faff}
+  .cert .seal{font-size:3rem}
+  .cert h2{font-family:Georgia,"Times New Roman",serif;font-size:2.1rem;letter-spacing:2px;margin:.2em 0;color:#9a7a12}
+  .cert.encourage h2{color:#2f5fb8}
+  .cert .to{font-size:1.05rem;color:var(--muted);margin-top:12px}
+  .cert .name{font-family:Georgia,serif;font-size:1.8rem;font-style:italic;margin:6px 0 10px;border-bottom:2px dotted #c9a227;display:inline-block;padding:0 18px}
+  .cert.encourage .name{border-color:#5b8def}
+  .cert .body{max-width:520px;margin:0 auto;font-size:1.05rem}
+  .cert .sign{display:flex;justify-content:space-between;margin-top:30px;font-size:.95rem;color:var(--muted)}
+  .cert .sign div{text-align:center;min-width:150px}
+  .cert .sign .who{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.6rem;color:var(--ink)}
+  .review h3{margin-top:28px}
+  .rv{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+  .rv .ok{color:var(--ok);font-weight:700}.rv .no{color:var(--bad);font-weight:700}
+  @media print{
+    body{background:#fff}
+    .noprint{display:none!important}
+    .wrap{padding:0}
+    .cert{margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="noprint">
+    <div style="font-size:2.6rem">🏮</div>
+    <h1>第六课 · 他长什么样？</h1>
+    <p>Trắc nghiệm tiếng Trung Bài 6 – Tā zhǎng shénme yàng? (Anh ấy trông như thế nào?)</p>
+  </header>
+
+  <!-- Màn hình bắt đầu -->
+  <section id="start" class="card noprint">
+    <p>你好！👋 Bài gồm <b id="total1"></b> câu hỏi về từ vựng, pinyin, ngữ pháp và đọc hiểu của Bài 6 (脸, 圆, 高, 矮, 胖, 瘦, 得, 上学, 还没). Mỗi câu có 4 đáp án A, B, C, D và chỉ có <b>một</b> đáp án đúng. Chọn xong sẽ thấy ngay lời giải thích chi tiết.</p>
+    <p>🏆 Đúng <b>trên 80%</b> → nhận <b>Giấy khen</b>.<br>💪 Chưa đạt → nhận <b>Giấy động viên</b> (ôn lại rồi làm lại nhé!).</p>
+    <label for="who">Tên của bạn</label>
+    <input id="who" type="text" value="Coca" maxlength="40">
+    <div class="row"><span></span><button class="btn" id="btnStart">Bắt đầu làm bài →</button></div>
+  </section>
+
+  <!-- Màn hình câu hỏi -->
+  <section id="quiz" class="card hidden noprint">
+    <div class="meta"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <span class="tag" id="qtag"></span>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <div id="explain" class="explain hidden"></div>
+    <div class="row"><span></span><button class="btn" id="btnNext" disabled>Câu tiếp theo →</button></div>
+  </section>
+
+  <!-- Màn hình kết quả -->
+  <section id="result" class="hidden">
+    <div class="card score noprint">
+      <div>Kết quả của <b id="rwho"></b></div>
+      <div class="big" id="rscore"></div>
+      <div id="rpct" style="color:var(--muted)"></div>
+    </div>
+
+    <div id="cert" class="cert"></div>
+
+    <div class="row noprint">
+      <button class="btn sec" id="btnRetry">↺ Làm lại</button>
+      <button class="btn" onclick="window.print()">🖨️ In / Lưu PDF giấy khen</button>
+    </div>
+
+    <div class="review noprint">
+      <h3>Xem lại toàn bộ đáp án</h3>
+      <div id="review"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// =============================================================
+//  BÀI 6 – 他长什么样？ (Tā zhǎng shénme yàng?) – 20 câu
+//  Đúng TRÊN 80% (từ 17/20) = Giấy khen.
+// =============================================================
+const QUESTIONS = [
+  {
+    chuDe: "Từ vựng",
+    cauHoi: "Từ 脸 có nghĩa là gì?",
+    dapAn: ["Mắt", "Khuôn mặt", "Tay", "Tóc"],
+    dung: "B",
+    giaiThich: "脸 (liǎn) nghĩa là KHUÔN MẶT.\nVí dụ trong bài: 妈妈的脸很好看 (Māma de liǎn hěn hǎokàn) – Khuôn mặt của mẹ rất đẹp.\nMẹo nhớ: \"mắt\" là 眼睛 (yǎnjing), một từ khác cũng có trong bài."
+  },
+  {
+    chuDe: "Pinyin",
+    cauHoi: "Chữ 圆 (tròn) đọc là gì?",
+    dapAn: ["yuǎn", "yán", "yuán", "yuè"],
+    dung: "C",
+    giaiThich: "圆 đọc là yuán (thanh 2, giọng đi lên), nghĩa là TRÒN.\nCẩn thận: yuǎn (thanh 3) là chữ 远 = xa; yuè là chữ 月 trong 月亮 (yuèliang) = mặt trăng.\nVí dụ: 月亮圆圆的 (Yuèliang yuányuán de) – Mặt trăng tròn tròn."
+  },
+  {
+    chuDe: "Từ trái nghĩa",
+    cauHoi: "Từ nào TRÁI NGHĨA với 高 khi nói về chiều cao của người?",
+    dapAn: ["矮", "胖", "瘦", "圆"],
+    dung: "A",
+    giaiThich: "高 (gāo) = cao  ↔  矮 (ǎi) = thấp.\nVí dụ: 爸爸很高 (Bàba hěn gāo) – Bố rất cao; 弟弟很矮 (Dìdi hěn ǎi) – Em trai rất thấp.\n胖 (béo) và 瘦 (gầy) là một cặp trái nghĩa khác; 圆 là tròn."
+  },
+  {
+    chuDe: "Từ trái nghĩa",
+    cauHoi: "Từ nào TRÁI NGHĨA với 胖?",
+    dapAn: ["高", "圆", "矮", "瘦"],
+    dung: "D",
+    giaiThich: "胖 (pàng) = béo, mập  ↔  瘦 (shòu) = gầy.\nTrong bài có cả hai: 大姐姐长得瘦瘦的，小姐姐长得胖胖的 – Chị lớn trông gầy gầy, chị nhỏ trông mũm mĩm."
+  },
+  {
+    chuDe: "Từ vựng",
+    cauHoi: "Từ 瘦 có nghĩa là gì?",
+    dapAn: ["Béo", "Cao", "Gầy", "Thấp"],
+    dung: "C",
+    giaiThich: "瘦 (shòu, thanh 4) nghĩa là GẦY.\nVí dụ: 我每天跑步。我瘦了。(Wǒ měitiān pǎobù. Wǒ shòu le.) – Mỗi ngày tôi chạy bộ. Tôi gầy đi rồi.\nBéo = 胖, cao = 高, thấp = 矮."
+  },
+  {
+    chuDe: "Điền từ",
+    cauHoi: "我每天跑步。我＿＿了。(Mỗi ngày tôi chạy bộ. Tôi ＿＿ rồi.)",
+    dapAn: ["胖", "瘦", "高", "圆"],
+    dung: "B",
+    giaiThich: "Chạy bộ (跑步 pǎobù) mỗi ngày thì sẽ GẦY đi, nên điền 瘦 (shòu).\nCâu đầy đủ: 我每天跑步。我瘦了。\nChữ 了 (le) ở cuối câu cho biết có sự thay đổi: trước chưa gầy, giờ đã gầy đi."
+  },
+  {
+    chuDe: "Điền từ",
+    cauHoi: "我吃了很多。我＿＿了。(Tôi đã ăn rất nhiều. Tôi ＿＿ rồi.)",
+    dapAn: ["胖", "瘦", "矮", "圆"],
+    dung: "A",
+    giaiThich: "Ăn rất nhiều (吃了很多 chī le hěn duō) thì sẽ BÉO lên, nên điền 胖 (pàng).\nCâu đầy đủ: 我吃了很多。我胖了。– Tôi ăn nhiều quá. Tôi béo lên rồi.\nĐây là câu đối lập với câu \"我每天跑步。我瘦了。\""
+  },
+  {
+    chuDe: "Điền từ",
+    cauHoi: "月亮＿＿的。(Mặt trăng ＿＿.)",
+    dapAn: ["高高", "矮矮", "瘦瘦", "圆圆"],
+    dung: "D",
+    giaiThich: "Mặt trăng có hình TRÒN, nên điền 圆圆 (yuányuán).\n月亮圆圆的 (Yuèliang yuányuán de) – Mặt trăng tròn tròn.\nNgữ pháp: tính từ 1 chữ có thể lặp lại thành AA + 的 để miêu tả sinh động hơn: 圆 → 圆圆的, 高 → 高高的. Trong bài còn có: 苹果圆圆的 – Quả táo tròn tròn."
+  },
+  {
+    chuDe: "Ngữ pháp 得",
+    cauHoi: "他跑＿＿很快。(Anh ấy chạy rất nhanh.)",
+    dapAn: ["的", "了", "得", "很"],
+    dung: "C",
+    giaiThich: "Điền 得 (de). Đây là điểm ngữ pháp quan trọng của bài:\nĐộng từ + 得 + (很) + tính từ → nói hành động được làm ra sao, ở mức độ nào.\n• 他跑得很快 – Anh ấy chạy rất nhanh.\n• 她画得很好看 – Cô ấy vẽ rất đẹp.\n• 小鸟飞得很高 – Chim bay rất cao.\n的 cũng đọc là de nhưng dùng trước danh từ (圆圆的脸), không đứng sau động từ để chỉ mức độ."
+  },
+  {
+    chuDe: "Mẫu câu",
+    cauHoi: "Câu hỏi 他长什么样？ có nghĩa là gì?",
+    dapAn: ["Anh ấy tên là gì?", "Anh ấy trông như thế nào?", "Anh ấy bao nhiêu tuổi?", "Anh ấy đi đâu vậy?"],
+    dung: "B",
+    giaiThich: "他长什么样？(Tā zhǎng shénme yàng?) – Anh ấy TRÔNG NHƯ THẾ NÀO? Đây chính là tên Bài 6.\n长 ở đây đọc là zhǎng (không phải cháng), nghĩa là \"có vẻ ngoài, lớn lên\".\nCách trả lời: 他长得 + miêu tả. Ví dụ: 他长得高高的，瘦瘦的。"
+  },
+  {
+    chuDe: "Dịch câu",
+    cauHoi: "他长得高高的，瘦瘦的。nghĩa là gì?",
+    dapAn: ["Anh ấy trông cao cao, gầy gầy.", "Anh ấy trông thấp thấp, béo béo.", "Anh ấy chạy rất cao và nhanh.", "Anh ấy có khuôn mặt tròn tròn."],
+    dung: "A",
+    giaiThich: "长得 (zhǎng de) = trông, có vẻ ngoài; 高高的 = cao cao; 瘦瘦的 = gầy gầy.\n→ Anh ấy trông cao cao, gầy gầy.\nĐáp án B là câu ngược lại: 他长得胖胖的，矮矮的。"
+  },
+  {
+    chuDe: "Dịch câu",
+    cauHoi: "我还没吃饭。nghĩa là gì?",
+    dapAn: ["Tôi ăn cơm rồi.", "Tôi không thích ăn cơm.", "Tôi ăn rất nhiều cơm.", "Tôi vẫn chưa ăn cơm."],
+    dung: "D",
+    giaiThich: "还没 (hái méi) = VẪN CHƯA (việc đó chưa xảy ra, nhưng có thể sẽ xảy ra).\n我还没吃饭 (Wǒ hái méi chīfàn) – Tôi vẫn chưa ăn cơm.\nCác câu khác trong bài: 妈妈还没回家 – Mẹ vẫn chưa về nhà; 我弟弟还没上学 – Em trai tôi vẫn chưa đi học."
+  },
+  {
+    chuDe: "Điền từ",
+    cauHoi: "我弟弟三岁，＿＿上学。(Em trai tôi 3 tuổi, ＿＿ đi học.)",
+    dapAn: ["很", "还没", "得", "高高"],
+    dung: "B",
+    giaiThich: "Em mới 3 tuổi nên VẪN CHƯA đi học → điền 还没 (hái méi).\nCâu đầy đủ: 我弟弟三岁，还没上学。\nCấu trúc: Chủ ngữ + 还没 + động từ. Chú ý: sau 还没 không thêm 了."
+  },
+  {
+    chuDe: "Dịch câu",
+    cauHoi: "我每天早上7点上学。nghĩa là gì?",
+    dapAn: ["Tôi đi học 7 ngày một tuần.", "Tối nào tôi cũng học lúc 7 giờ.", "Mỗi sáng tôi đi học lúc 7 giờ.", "Tôi chưa đi học lúc 7 giờ."],
+    dung: "C",
+    giaiThich: "每天 (měitiān) = mỗi ngày; 早上 (zǎoshang) = buổi sáng; 7点 (qī diǎn) = 7 giờ; 上学 (shàngxué) = đi học.\n→ Mỗi sáng tôi đi học lúc 7 giờ.\nTrong tiếng Trung, thời gian đứng TRƯỚC động từ: 早上7点 + 上学."
+  },
+  {
+    chuDe: "Ngữ pháp",
+    cauHoi: "爸爸很高 có cùng nghĩa với câu nào?",
+    dapAn: ["爸爸高高的。", "爸爸矮矮的。", "爸爸胖胖的。", "爸爸圆圆的。"],
+    dung: "A",
+    giaiThich: "Có hai cách nói cùng một ý:\n• 很 + tính từ: 爸爸很高 – Bố rất cao.\n• Tính từ lặp AA + 的: 爸爸高高的 – Bố cao cao.\nTương tự trong bài: 大树很高 = 大树高高的; 弟弟很矮 = 弟弟矮矮的; 桌子很矮 = 桌子矮矮的.\nLưu ý: khi đã lặp (高高的) thì không thêm 很 nữa."
+  },
+  {
+    chuDe: "Sắp xếp câu",
+    cauHoi: "Câu nào đúng thứ tự từ, nghĩa là \"Tôi có khuôn mặt tròn tròn\"?",
+    dapAn: ["我圆圆的有脸。", "我有圆圆的脸。", "圆圆的我有脸。", "脸我有圆圆的。"],
+    dung: "B",
+    giaiThich: "Thứ tự đúng: Chủ ngữ (我) + 有 + tính từ + 的 + danh từ (圆圆的脸).\n我有圆圆的脸 (Wǒ yǒu yuányuán de liǎn) – Tôi có khuôn mặt tròn tròn.\nTrong tiếng Trung, từ miêu tả đứng TRƯỚC danh từ (圆圆的脸), ngược với tiếng Việt (mặt tròn).\nCũng có thể nói: 我的脸圆圆的 – Mặt của tôi tròn tròn."
+  },
+  {
+    chuDe: "Đọc hiểu",
+    cauHoi: "我有两个姐姐。大姐姐长得瘦瘦的。小姐姐长得胖胖的。Câu nào ĐÚNG?",
+    dapAn: ["Tôi có hai em trai.", "Chị lớn béo, chị nhỏ gầy.", "Cả hai chị đều gầy.", "Chị lớn gầy, chị nhỏ béo."],
+    dung: "D",
+    giaiThich: "两个姐姐 (liǎng ge jiějie) = hai người chị.\n大姐姐长得瘦瘦的 → chị lớn trông GẦY gầy.\n小姐姐长得胖胖的 → chị nhỏ trông BÉO béo.\nĐáp án B là bẫy vì đảo ngược hai chị. 大 = lớn, 小 = nhỏ, dùng để phân biệt anh chị em."
+  },
+  {
+    chuDe: "Đọc hiểu",
+    cauHoi: "我有两个弟弟。大弟弟7岁。小弟弟5岁。Em trai nhỏ mấy tuổi?",
+    dapAn: ["5 tuổi", "7 tuổi", "2 tuổi", "12 tuổi"],
+    dung: "A",
+    giaiThich: "小弟弟5岁 (xiǎo dìdi wǔ suì) → em trai nhỏ 5 tuổi.\n大弟弟7岁 là em trai lớn 7 tuổi (đáp án B là bẫy).\n岁 (suì) = tuổi; 两个 (liǎng ge) = hai (cái/người). Khi đếm người hay vật, dùng 两 chứ không dùng 二."
+  },
+  {
+    chuDe: "Đọc hiểu",
+    cauHoi: "他长得胖胖的，矮矮的。脸圆圆的。眼睛小小的。Người này trông như thế nào?",
+    dapAn: ["Cao, gầy, mặt tròn, mắt to", "Cao, béo, mặt dài, mắt nhỏ", "Thấp, béo, mặt tròn, mắt nhỏ", "Thấp, gầy, mặt tròn, mắt to"],
+    dung: "C",
+    giaiThich: "Đọc từng phần:\n• 胖胖的 = béo béo\n• 矮矮的 = thấp thấp\n• 脸圆圆的 = mặt tròn tròn\n• 眼睛小小的 (yǎnjing xiǎoxiǎo de) = mắt nhỏ nhỏ\n→ Thấp, béo, mặt tròn, mắt nhỏ. Cần đọc kỹ cả 4 đặc điểm vì các đáp án khác chỉ sai một hai chỗ."
+  },
+  {
+    chuDe: "Dịch câu",
+    cauHoi: "她的脸很可爱。nghĩa là gì?",
+    dapAn: ["Mặt cô ấy rất tròn.", "Mặt cô ấy rất đáng yêu.", "Mắt cô ấy rất đẹp.", "Cô ấy rất cao."],
+    dung: "B",
+    giaiThich: "她 (tā) = cô ấy; 的 = của; 脸 = khuôn mặt; 很 = rất; 可爱 (kě'ài) = đáng yêu, dễ thương.\n→ Khuôn mặt cô ấy rất đáng yêu.\nPhân biệt: 好看 (hǎokàn) = đẹp, như trong 妈妈的脸很好看; 可爱 = đáng yêu."
+  }
+];
+
+</script>
+<script>
+(function(){
+  const PASS = 0.8; // Đúng TRÊN 80% mới được giấy khen
+  const L = ["A","B","C","D"];
+  const $ = id => document.getElementById(id);
+  let i = 0, correct = 0, answers = [], who = "";
+
+  $("total1").textContent = QUESTIONS.length;
+
+  $("btnStart").onclick = () => {
+    who = $("who").value.trim() || "Coca";
+    i = 0; correct = 0; answers = [];
+    $("start").classList.add("hidden");
+    $("quiz").classList.remove("hidden");
+    show();
+  };
+
+  function show(){
+    const q = QUESTIONS[i];
+    $("qnum").textContent = `Câu ${i+1} / ${QUESTIONS.length}`;
+    $("qscore").textContent = `Đúng: ${correct}`;
+    $("bar").style.width = (i / QUESTIONS.length * 100) + "%";
+    $("qtag").textContent = q.chuDe || "Về Coca";
+    $("qtext").textContent = q.cauHoi;
+    $("explain").classList.add("hidden");
+    $("btnNext").disabled = true;
+    $("btnNext").textContent = i === QUESTIONS.length - 1 ? "Xem kết quả 🎉" : "Câu tiếp theo →";
+    const box = $("opts"); box.innerHTML = "";
+    q.dapAn.forEach((t, k) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.innerHTML = `<b>${L[k]}</b><span></span>`;
+      b.querySelector("span").textContent = t;
+      b.onclick = () => pick(k);
+      box.appendChild(b);
+    });
+  }
+
+  function pick(k){
+    const q = QUESTIONS[i], right = L.indexOf(q.dung);
+    const btns = $("opts").querySelectorAll(".opt");
+    btns.forEach(b => b.disabled = true);
+    btns[right].classList.add("correct");
+    if (k === right) correct++; else btns[k].classList.add("wrong");
+    answers.push(k);
+    const ex = $("explain");
+    ex.innerHTML = `<strong></strong><span></span>`;
+    ex.querySelector("strong").textContent = k === right
+      ? "🎉 Chính xác! 太棒了！(Tài bàng le – Giỏi quá!)"
+      : `😅 Chưa đúng rồi! Đáp án là ${q.dung}.`;
+    ex.querySelector("span").textContent = "Giải thích: " + q.giaiThich;
+    ex.classList.remove("hidden");
+    $("qscore").textContent = `Đúng: ${correct}`;
+    $("btnNext").disabled = false;
+  }
+
+  $("btnNext").onclick = () => {
+    i++;
+    if (i < QUESTIONS.length) show(); else finish();
+  };
+
+  function finish(){
+    $("quiz").classList.add("hidden");
+    $("result").classList.remove("hidden");
+    const n = QUESTIONS.length, pct = correct / n;
+    $("rwho").textContent = who;
+    $("rscore").textContent = `${correct}/${n}`;
+    $("rpct").textContent = `Tỉ lệ đúng: ${Math.round(pct*100)}%`;
+    const today = new Date().toLocaleDateString("vi-VN");
+    const pass = pct > PASS;
+    const cert = $("cert");
+    cert.className = "cert" + (pass ? "" : " encourage");
+    cert.innerHTML = pass ? `
+      <div class="seal">🏆</div>
+      <h2>GIẤY KHEN</h2>
+      <div class="to">Trân trọng trao tặng bạn</div>
+      <div class="name"></div>
+      <div class="body">Vì đã trả lời đúng <b>${correct}/${n}</b> câu hỏi (${Math.round(pct*100)}%) trong bài trắc nghiệm <b>Tiếng Trung Bài 6 – 他长什么样？</b>. Bạn đã nắm rất chắc từ vựng và ngữ pháp của bài. 太棒了！Tiếp tục cố gắng nhé!</div>
+      <div class="sign"><div>Ngày ${today}</div><div>Lớp tiếng Trung<br><span class="who">老师</span></div></div>`
+    : `
+      <div class="seal">💪</div>
+      <h2>GIẤY ĐỘNG VIÊN</h2>
+      <div class="to">Thân tặng bạn</div>
+      <div class="name"></div>
+      <div class="body">Vì đã chăm chỉ hoàn thành bài trắc nghiệm <b>Tiếng Trung Bài 6 – 他长什么样？</b> với <b>${correct}/${n}</b> câu đúng (${Math.round(pct*100)}%). Hãy xem lại phần giải thích bên dưới, ôn lại từ vựng rồi làm lại nhé. 加油！(Jiāyóu – Cố lên!)</div>
+      <div class="sign"><div>Ngày ${today}</div><div>Lớp tiếng Trung<br><span class="who">老师</span></div></div>`;
+    cert.querySelector(".name").textContent = who;
+
+    const rv = $("review"); rv.innerHTML = "";
+    QUESTIONS.forEach((q, k) => {
+      const right = L.indexOf(q.dung), ok = answers[k] === right;
+      const d = document.createElement("div"); d.className = "rv";
+      d.innerHTML = `<div><b>Câu ${k+1}.</b> <span class="qq"></span></div>
+        <div class="${ok?'ok':'no'}">${ok?'✔ Đúng':'✘ Sai'} — chọn ${L[answers[k]]}, đáp án đúng ${q.dung}: <span class="aa"></span></div>
+        <div style="color:var(--muted)">💬 <span class="ee"></span></div>`;
+      d.querySelector(".qq").textContent = q.cauHoi;
+      d.querySelector(".aa").textContent = q.dapAn[right];
+      d.querySelector(".ee").textContent = q.giaiThich;
+      rv.appendChild(d);
+    });
+    window.scrollTo(0,0);
+  }
+
+  $("btnRetry").onclick = () => {
+    $("result").classList.add("hidden");
+    $("start").classList.remove("hidden");
+  };
+})();
+</script>
+</body>
+</html>
